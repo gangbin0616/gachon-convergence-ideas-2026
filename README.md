@@ -6,8 +6,16 @@
 
 - `index.html`: 회의와 발표 공유용 웹페이지
 - `ideas.js`: 아이디어별 문제 정의, MVP, 영상 촬영 포인트 데이터
+- `main.js`: 4개 MVP 데모 인터랙션
 - `briefs/`: 아이디어별 PDF 산출물
 - `tools/generate_pdfs.py`: PDF 생성 스크립트
+
+## MVP 데모
+
+- `CloseLoop`: SNS 사용 시간, 실제 대화 시간, 핵심 친구 선택에 따른 관계 효율 리포트
+- `SortLens`: 품목 선택형 분리수거 안내와 오염 방지 카운터
+- `DormLoop`: 기숙사 택배량, 포화도, 재사용 박스 운영 대시보드
+- `BagReturn`: RFID 공유 장바구니 대여·반납, 보증금, 재고, 탄소 절감 시뮬레이터
 
 ## 로컬 실행
 

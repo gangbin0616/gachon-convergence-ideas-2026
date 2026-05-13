@@ -3,17 +3,17 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>2026 전공 융합 경진대회 아이디어 보드</title>
+    <title>2026 전공 융합 경진대회 MVP 데모</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
     <header class="site-header">
       <a class="brand" href="#top">Number One</a>
-      <nav aria-label="아이디어 바로가기">
-        <a href="#sns-loop">SNS</a>
-        <a href="#trash-vision">분리수거</a>
-        <a href="#dorm-logistics">기숙사</a>
-        <a href="#bag-rfid">장바구니</a>
+      <nav aria-label="페이지 바로가기">
+        <a href="#ideas">아이디어</a>
+        <a href="#mvp-demo">MVP 데모</a>
+        <a href="#shooting">영상 구성</a>
+        <a href="./briefs/all-ideas-brief.pdf">통합 PDF</a>
       </nav>
     </header>
 
@@ -28,13 +28,13 @@
         </div>
         <div class="hero-copy">
           <p class="eyebrow">2026 전공 융합 경진대회</p>
-          <h1 id="page-title">효율이 만든 비효율을 다시 설계하는 4개의 제안</h1>
+          <h1 id="page-title">효율이 만든 비효율을 다시 설계하는 4개의 MVP</h1>
           <p>
-            네 명의 초안을 공모전 주제에 맞춰 문제 정의, 공학적 해결안, MVP, 영상 촬영 구상,
-            결과보고서 포인트로 구체화했다.
+            아이디어 4개를 회의용 기획서에서 끝내지 않고, 영상에서 바로 클릭해 보여줄 수 있는
+            웹 MVP 데모로 구성했다.
           </p>
           <div class="hero-actions">
-            <a class="primary" href="#ideas">아이디어 보기</a>
+            <a class="primary" href="#mvp-demo">MVP 데모 실행</a>
             <a class="secondary" href="./briefs/all-ideas-brief.pdf">통합 PDF</a>
           </div>
         </div>
@@ -50,14 +50,142 @@
           <strong>5분 이내, 1920 x 1080, 문제 진단과 해결방안 포함</strong>
         </div>
         <div>
-          <span>핵심 전략</span>
-          <strong>생활 장면 촬영 + MVP 화면 + 개선 지표</strong>
+          <span>시연 전략</span>
+          <strong>생활 장면 촬영 + 클릭 가능한 MVP + 개선 지표</strong>
         </div>
       </section>
 
       <section class="idea-nav" id="ideas" aria-label="아이디어 요약"></section>
       <section class="ideas-detail" aria-label="아이디어 상세"></section>
-      <section class="shooting-plan" aria-label="영상 공통 구성">
+
+      <section class="demo-studio" id="mvp-demo" aria-label="클릭 가능한 MVP 데모">
+        <div class="section-heading">
+          <p class="eyebrow">Interactive MVP Studio</p>
+          <h2>영상 촬영 때 바로 눌러 보여줄 수 있는 4개 데모</h2>
+          <p>각 데모는 실제 서비스의 핵심 행동 하나를 시연하도록 만들었다.</p>
+        </div>
+
+        <div class="demo-tabs" role="tablist" aria-label="MVP 선택">
+          <button class="demo-tab is-active" type="button" data-demo="sns-loop">CloseLoop</button>
+          <button class="demo-tab" type="button" data-demo="trash-vision">SortLens</button>
+          <button class="demo-tab" type="button" data-demo="dorm-logistics">DormLoop</button>
+          <button class="demo-tab" type="button" data-demo="bag-rfid">BagReturn</button>
+        </div>
+
+        <div class="demo-shell" data-active-demo="sns-loop">
+          <article class="demo-panel is-active" id="demo-sns-loop" data-demo-panel="sns-loop">
+            <div class="demo-copy">
+              <p class="eyebrow">CloseLoop</p>
+              <h3>SNS 체류 시간을 관계 행동으로 바꾸는 데모</h3>
+              <p>핵심 친구를 선택하고 SNS 사용 시간을 조정하면 관계 효율 리포트가 즉시 바뀐다.</p>
+            </div>
+            <div class="phone-frame">
+              <div class="phone-top">오늘의 관계 루프</div>
+              <label class="field-label" for="snsMinutes">오늘 SNS 사용 시간</label>
+              <input id="snsMinutes" type="range" min="20" max="240" value="118" />
+              <div class="meter-line"><span>SNS</span><strong id="snsMinutesText">118분</strong></div>
+              <label class="field-label" for="talkMinutes">실제 대화 시간</label>
+              <input id="talkMinutes" type="range" min="0" max="90" value="18" />
+              <div class="meter-line"><span>대화</span><strong id="talkMinutesText">18분</strong></div>
+              <div class="friend-list" id="friendList"></div>
+              <button class="app-button" type="button" id="sendCheckin">안부 메시지 보내기</button>
+              <div class="result-box">
+                <span>관계 효율 점수</span>
+                <strong id="relationScore">42</strong>
+                <p id="relationAdvice">친한 친구 3명에게 먼저 연락하면 피드 체류를 줄일 수 있습니다.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-panel" id="demo-trash-vision" data-demo-panel="trash-vision">
+            <div class="demo-copy">
+              <p class="eyebrow">SortLens</p>
+              <h3>헷갈리는 쓰레기를 즉시 분류하는 데모</h3>
+              <p>품목을 누르면 배출함, 세척 여부, 라벨 제거 안내가 바로 표시된다.</p>
+            </div>
+            <div class="device-frame">
+              <div class="camera-box">
+                <div class="scan-line"></div>
+                <strong id="trashItemName">페트병</strong>
+                <span>AI Vision Scan</span>
+              </div>
+              <div class="item-buttons" id="trashButtons"></div>
+              <div class="guidance-card">
+                <span id="trashBin">플라스틱</span>
+                <h4 id="trashAction">내용물을 비우고 라벨을 제거하세요.</h4>
+                <p id="trashReason">오염이 남으면 재활용 선별 과정에서 일반 폐기물로 전환될 수 있습니다.</p>
+              </div>
+              <div class="stat-grid">
+                <div><span>오염 방지</span><strong id="cleanCount">1건</strong></div>
+                <div><span>판단 시간</span><strong id="sortTime">8초</strong></div>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-panel" id="demo-dorm-logistics" data-demo-panel="dorm-logistics">
+            <div class="demo-copy">
+              <p class="eyebrow">DormLoop</p>
+              <h3>기숙사 택배 포화도를 줄이는 운영 데모</h3>
+              <p>택배량과 박스량을 조정하면 공동 수령 시간과 재사용 박스 권장량이 계산된다.</p>
+            </div>
+            <div class="dashboard-frame">
+              <div class="control-row">
+                <button type="button" data-dorm-action="add">택배 12건 도착</button>
+                <button type="button" data-dorm-action="collect">공동 수령 처리</button>
+                <button type="button" data-dorm-action="reuse">재사용 박스 회수</button>
+              </div>
+              <div class="dorm-bars">
+                <div>
+                  <span>택배 도착량</span>
+                  <div class="bar"><i id="packageBar"></i></div>
+                  <strong id="packageCount">54건</strong>
+                </div>
+                <div>
+                  <span>분리수거장 포화도</span>
+                  <div class="bar"><i id="overflowBar"></i></div>
+                  <strong id="overflowCount">68%</strong>
+                </div>
+                <div>
+                  <span>재사용 박스</span>
+                  <div class="bar"><i id="reuseBar"></i></div>
+                  <strong id="reuseCount">18개</strong>
+                </div>
+              </div>
+              <div class="route-card">
+                <span>추천 운영안</span>
+                <h4 id="dormPlan">21:00 공동 수령대를 열고, 24개 박스를 접이식 박스로 전환하세요.</h4>
+              </div>
+            </div>
+          </article>
+
+          <article class="demo-panel" id="demo-bag-rfid" data-demo-panel="bag-rfid">
+            <div class="demo-copy">
+              <p class="eyebrow">BagReturn</p>
+              <h3>RFID 공유 장바구니 대여·반납 데모</h3>
+              <p>매장을 선택하고 대여/반납을 누르면 재고, 보증금, 탄소 절감량이 갱신된다.</p>
+            </div>
+            <div class="kiosk-frame">
+              <div class="store-switch" id="storeSwitch"></div>
+              <div class="tag-card">
+                <span>RFID BAG #A-204</span>
+                <strong id="storeName">가천마트</strong>
+              </div>
+              <div class="control-row">
+                <button type="button" id="rentBag">장바구니 대여</button>
+                <button type="button" id="returnBag">장바구니 반납</button>
+              </div>
+              <div class="stat-grid">
+                <div><span>매장 재고</span><strong id="bagStock">12개</strong></div>
+                <div><span>내 보증금</span><strong id="deposit">0원</strong></div>
+                <div><span>절감 추정</span><strong id="carbonSaved">0.0kg</strong></div>
+              </div>
+              <p class="kiosk-message" id="bagMessage">장바구니를 잊어도 새 가방을 사지 않아도 됩니다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="shooting-plan" id="shooting" aria-label="영상 공통 구성">
         <div class="section-heading">
           <p class="eyebrow">5분 영상 공통 구조</p>
           <h2>문제 장면을 먼저 보여주고, MVP로 해결을 증명한다</h2>
@@ -65,7 +193,7 @@
         <ol>
           <li><strong>0:00-0:30</strong><span>일상 속 비효율 장면을 짧고 선명하게 제시</span></li>
           <li><strong>0:30-1:30</strong><span>효율을 위해 만든 시스템이 왜 반대로 작동하는지 설명</span></li>
-          <li><strong>1:30-3:30</strong><span>MVP 또는 서비스 플로우를 화면 녹화와 역할극으로 시연</span></li>
+          <li><strong>1:30-3:30</strong><span>MVP 화면을 직접 클릭하며 해결 과정을 시연</span></li>
           <li><strong>3:30-4:30</strong><span>도입 전후 지표와 기대효과 제시</span></li>
           <li><strong>4:30-5:00</strong><span>세상을 바꾸는 작은 제안으로 마무리</span></li>
         </ol>
